@@ -4,18 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import SparkleCanvas, { burst } from "@/components/SparkleCanvas";
 import { playJingle } from "@/components/jingle";
 
-const JOKES = [
-  "Der Weihnachtsmann hat Deine Akte geprüft, Lorenz. Urteil: BRAV. Der Plätzchen-Vorfall wurde diskret archiviert. 🍪",
-  "Wie nennt man Lorenz im Dezember? Kunkel Claus. 🎅",
-  "Was sagt ein Schneemann zum anderen? „Riechst Du auch Möhren?“ ⛄",
-  "Agenda der nächsten Telefonkonferenz: 1. Glühwein. 2. Plätzchen. 3. Sonstiges (entfällt). 📞",
-  "Das Navi vom Weihnachtsmann sagt: „Route wird neu berechnet … Lorenz zuerst.“ 🛷",
-  "Diese Website enthält 100 % recycelten Glitzer und 0 % Kalorien. Im Gegensatz zu den Plätzchen. ✨",
-  "Rudolph hat nach Deinem Autogramm gefragt. Er tut so, als wäre er nicht neidisch. 🦌",
-  "Erfolgsorientierte Prognose für KW1: 100 % Rausch, 0 % Rutsch. 📈",
-  "Warum hat der Tannenbaum Lorenz angerufen? Er wollte endlich mal wieder richtig abgeschmückt werden. 🎄",
-];
-
 const TITLE = "Fromme Weihnacht,";
 const NAME = "Lorenz!";
 
@@ -120,54 +108,6 @@ function GiftBox() {
   );
 }
 
-function NiceMeter() {
-  const [v, setV] = useState(0);
-  const ref = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = ref.current!;
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) {
-        setTimeout(() => setV(99.7), 200);
-        io.disconnect();
-      }
-    }, { threshold: 0.4 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  return (
-    <section className="card meter" ref={ref}>
-      <h2>Brav-oder-Frech-Scan™</h2>
-      <p className="sub">Proband: <b>Lorenz Kunkel</b> <small>(froh)</small> · Geprüft von: 3 Elfen &amp; 1 misstrauische Katze</p>
-      <div className="bar">
-        <div className="fill" style={{ width: `${v}%` }}>
-          <span>{v > 0 ? "99,7 % BRAV" : ""}</span>
-        </div>
-      </div>
-      <p className={`note ${v > 0 ? "show" : ""}`}>
-        Die fehlenden 0,3 %? Das letzte Plätzchen ist auf mysteriöse Weise verschwunden.
-        Wir urteilen nicht. (Ein bisschen schon.)
-      </p>
-    </section>
-  );
-}
-
-function Jokes() {
-  const [i, setI] = useState(0);
-  const [k, setK] = useState(0);
-  const next = (e: React.MouseEvent) => {
-    setI((p) => (p + 1 + Math.floor(Math.random() * (JOKES.length - 1))) % JOKES.length);
-    setK((p) => p + 1);
-    burst(e.clientX, e.clientY, 40);
-  };
-  return (
-    <section className="card jokes">
-      <h2>Elfen-geprüfte Witzestunde</h2>
-      <p key={k} className="joke">{JOKES[i]}</p>
-      <button className="btn" onClick={next}>Noch einer! 🤭</button>
-    </section>
-  );
-}
-
 export default function Page() {
   const [snow, setSnow] = useState(1);
   const [playing, setPlaying] = useState(false);
@@ -244,37 +184,6 @@ export default function Page() {
         <Snowman />
       </section>
 
-      <div className="grid">
-        <NiceMeter />
-        <Jokes />
-      </div>
-
-      <section className="card wishes">
-        <h2>Wünsche, frisch vom Nordpol</h2>
-        <ul>
-          <li style={{ animationDelay: "0s" }}>🍪 Plätzchen, die nie alle werden</li>
-          <li style={{ animationDelay: ".15s" }}>😴 Nickerchen ohne Wecker</li>
-          <li style={{ animationDelay: ".3s" }}>📞 Telefonkonferenzen, die pünktlich enden</li>
-          <li style={{ animationDelay: ".45s" }}>🎁 Geschenke, die Du wirklich wolltest</li>
-          <li style={{ animationDelay: ".6s" }}>🥂 Einen funkelnden Rausch ins neue Jahr</li>
-        </ul>
-        <div className="letter-card">
-          <p>
-            Vielen Dank für die herzerwärmende Grußkarte und die
-            erfolgsorientierten Telefonkonferenzen.
-          </p>
-          <p>Ich wünsche Dir alles Gute für neue Jahr – und noch mehr fürs alte.</p>
-          <p className="sign">
-            <u>Feierliche Grüße</u>
-            <br />
-            <b>Jonas</b> <small>(frohlockend)</small>
-          </p>
-        </div>
-      </section>
-
-      <footer>
-        Gemacht mit ❤️, Glitzer und einer unverantwortlichen Menge heißer Schokolade · Überall klicken für Extra-Glitzer ✨
-      </footer>
     </main>
   );
 }
