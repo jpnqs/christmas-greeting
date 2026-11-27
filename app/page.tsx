@@ -111,10 +111,18 @@ function GiftBox() {
 export default function Page() {
   const [snow, setSnow] = useState(1);
   const [playing, setPlaying] = useState(false);
-  const [mounted, setMounted] = useState(false);
+  const [stars, setStars] = useState<React.CSSProperties[]>([]);
 
   useEffect(() => {
-    setMounted(true);
+    // generated once on the client so re-renders don't rebuild the sky
+    setStars(
+      Array.from({ length: 45 }, () => ({
+        left: `${Math.random() * 100}%`,
+        top: `${Math.random() * 70}%`,
+        animationDelay: `${Math.random() * 4}s`,
+        transform: `scale(${0.4 + Math.random()})`,
+      })),
+    );
     const t = setTimeout(() => burst(window.innerWidth / 2, window.innerHeight / 3, 160), 1700);
     return () => clearTimeout(t);
   }, []);
@@ -131,19 +139,9 @@ export default function Page() {
   return (
     <main className={playing ? "dancing" : ""}>
       <div className="sky" aria-hidden>
-        {mounted &&
-          Array.from({ length: 70 }).map((_, i) => (
-            <span
-              key={i}
-              className="twinkle"
-              style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 70}%`,
-                animationDelay: `${Math.random() * 4}s`,
-                transform: `scale(${0.4 + Math.random()})`,
-              }}
-            />
-          ))}
+        {stars.map((style, i) => (
+          <span key={i} className="twinkle" style={style} />
+        ))}
         <div className="moon" />
         <div className="sleigh">🛷🦌🦌<span className="santa">🎅</span></div>
       </div>

@@ -5,8 +5,6 @@
   --gold: #ffd700;
   --red: #e63946;
   --green: #2a9d5c;
-  --card: rgba(255, 255, 255, 0.09);
-  --card-border: rgba(255, 255, 255, 0.22);
   --text: #fdf8ff;
 }
 
@@ -18,7 +16,6 @@ body {
   font-family: var(--font-body), system-ui, sans-serif;
   color: var(--text);
   background: linear-gradient(180deg, var(--night-1) 0%, var(--night-2) 45%, var(--night-3) 100%);
-  background-attachment: fixed;
   overflow-x: hidden;
 }
 
@@ -40,7 +37,10 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 /* ---------- sky ---------- */
-.sky { position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
+.sky {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none; overflow: hidden;
+  background: linear-gradient(180deg, var(--night-1) 0%, var(--night-2) 45%, var(--night-3) 100%);
+}
 .twinkle {
   position: absolute;
   width: 3px; height: 3px;
@@ -48,6 +48,7 @@ button { font-family: inherit; cursor: pointer; }
   background: #fff;
   box-shadow: 0 0 6px 2px rgba(255, 255, 255, 0.7);
   animation: twinkle 3s ease-in-out infinite;
+  will-change: opacity;
 }
 @keyframes twinkle { 0%, 100% { opacity: .15 } 50% { opacity: 1 } }
 
@@ -60,17 +61,17 @@ button { font-family: inherit; cursor: pointer; }
 }
 
 .sleigh {
-  position: absolute; top: 18%; left: -260px;
+  position: absolute; top: 18%; left: 0;
   font-size: 2.6rem; white-space: nowrap;
-  transform: scaleX(-1);
+  transform: translate(-260px, 0) scaleX(-1);
   animation: sleigh 16s linear infinite;
-  filter: drop-shadow(0 0 10px rgba(255, 215, 0, .6));
+  will-change: transform;
 }
 .sleigh .santa { display: inline-block; animation: bob .6s ease-in-out infinite; }
 @keyframes sleigh {
-  0%   { left: -260px; top: 22%; }
-  50%  { top: 12%; }
-  60%, 100% { left: 110%; top: 18%; }
+  0%   { transform: translate(-260px, 4vh) scaleX(-1); }
+  30%  { transform: translate(35vw, -6vh) scaleX(-1); }
+  60%, 100% { transform: translate(110vw, 0) scaleX(-1); }
 }
 @keyframes bob { 50% { transform: translateY(-6px) rotate(-8deg); } }
 @keyframes float { 50% { transform: translateY(-10px); } }
@@ -88,7 +89,7 @@ button { font-family: inherit; cursor: pointer; }
   font-size: 1.8rem;
   transform-origin: top center;
   animation: swing 2.4s ease-in-out infinite;
-  filter: drop-shadow(0 0 8px rgba(255, 255, 255, .5));
+  will-change: transform;
 }
 .ornament:nth-child(even) { margin-top: 14px; animation-duration: 2.9s; }
 .ornament .string { width: 2px; height: 34px; background: linear-gradient(#ffd70000, #ffd700); }
@@ -114,6 +115,7 @@ h1 { margin: 12px 0 10px; line-height: 1; font-family: var(--font-xmas), cursive
 .word { display: inline-block; white-space: nowrap; }
 .letter {
   display: inline-block;
+  will-change: transform;
   animation: dropIn .8s cubic-bezier(.2, 1.6, .4, 1) both, wiggle 3s ease-in-out infinite;
 }
 .title .letter {
@@ -122,11 +124,14 @@ h1 { margin: 12px 0 10px; line-height: 1; font-family: var(--font-xmas), cursive
 }
 .name .letter {
   background: linear-gradient(120deg, #ffd700, #fff6c2 30%, #ff9a3c 50%, #ffd700 70%, #fff6c2);
-  background-size: 300% 100%;
   -webkit-background-clip: text; background-clip: text;
   color: transparent;
-  filter: drop-shadow(0 0 14px rgba(255, 215, 0, .55)) drop-shadow(0 4px 0 #8a2b06);
-  animation: dropIn .8s cubic-bezier(.2, 1.6, .4, 1) both, shimmer 3s linear infinite;
+  animation: dropIn .8s cubic-bezier(.2, 1.6, .4, 1) both, wiggle 3s ease-in-out infinite;
+}
+.name { position: relative; }
+.name::before {
+  content: ""; position: absolute; inset: 10% 25%; z-index: -1;
+  background: radial-gradient(closest-side, rgba(255, 200, 0, .35), transparent);
 }
 .letter:hover { animation: jelly .6s ease both !important; }
 
@@ -135,7 +140,6 @@ h1 { margin: 12px 0 10px; line-height: 1; font-family: var(--font-xmas), cursive
   100% { opacity: 1; transform: none; }
 }
 @keyframes wiggle { 0%, 100% { transform: none; } 50% { transform: translateY(-6px) rotate(3deg); } }
-@keyframes shimmer { 0% { background-position: 0% 50%; } 100% { background-position: 300% 50%; } }
 @keyframes jelly {
   0% { transform: scale(1); }
   30% { transform: scale(1.35, .75); }
@@ -168,7 +172,7 @@ h1 { margin: 12px 0 10px; line-height: 1; font-family: var(--font-xmas), cursive
 .btn.green { background: linear-gradient(135deg, #34d399, #15803d); }
 
 .dancing .title .letter { animation: dance .4s ease-in-out infinite alternate; }
-.dancing .name .letter { animation: dance .4s ease-in-out infinite alternate, shimmer 1s linear infinite; }
+.dancing .name .letter { animation: dance .4s ease-in-out infinite alternate; }
 .dancing .snowman { animation: hop .44s ease-in-out infinite alternate; }
 @keyframes dance { from { transform: translateY(0) rotate(-6deg); } to { transform: translateY(-14px) rotate(6deg); } }
 @keyframes hop { to { transform: translateY(-18px) rotate(4deg); } }
@@ -210,12 +214,11 @@ h1 { margin: 12px 0 10px; line-height: 1; font-family: var(--font-xmas), cursive
 }
 .tree .light {
   position: absolute; width: 11px; height: 11px; border-radius: 50%; z-index: 2;
+  box-shadow: 0 0 8px 2px rgba(255, 255, 255, .55);
   animation: blink 1.5s ease-in-out infinite;
+  will-change: opacity;
 }
-@keyframes blink {
-  0%, 100% { opacity: 1; box-shadow: 0 0 10px 3px currentColor; filter: brightness(1.4); }
-  50% { opacity: .35; filter: brightness(.7); }
-}
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
 
 /* snowman */
 .snowman {
@@ -329,67 +332,6 @@ h1 { margin: 12px 0 10px; line-height: 1; font-family: var(--font-xmas), cursive
 .gift-msg h3 { font-family: var(--font-xmas), cursive; font-size: 1.7rem; margin-bottom: 6px; color: #c1121f; }
 .gift-msg p { font-size: .98rem; line-height: 1.45; margin-bottom: 8px; }
 .gift-msg small { font-size: .78rem; opacity: .75; }
-
-/* ---------- cards ---------- */
-.grid {
-  position: relative; z-index: 2;
-  display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr));
-  gap: 22px; max-width: 1000px; margin: 30px auto 22px;
-}
-.card {
-  position: relative; z-index: 2;
-  background: var(--card); border: 1px solid var(--card-border);
-  border-radius: 24px; padding: 24px;
-  backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, .25);
-  transition: transform .3s;
-}
-.card:hover { transform: translateY(-4px) rotate(-.4deg); }
-.card h2 { font-family: var(--font-xmas), cursive; font-size: 2rem; color: var(--gold); margin-bottom: 8px; }
-.sub { opacity: .8; font-size: .95rem; margin-bottom: 16px; }
-
-.bar { height: 34px; border-radius: 999px; background: rgba(0, 0, 0, .35); overflow: hidden; border: 2px solid rgba(255, 255, 255, .25); }
-.fill {
-  height: 100%; width: 0; border-radius: 999px;
-  display: flex; align-items: center; justify-content: flex-end; padding-right: 12px;
-  font-weight: 700; white-space: nowrap;
-  background: repeating-linear-gradient(-45deg, #ff4d6d 0 14px, #fff 14px 28px);
-  background-size: 40px 40px;
-  color: #c1121f; text-shadow: 0 0 4px #fff, 0 0 4px #fff;
-  transition: width 3s cubic-bezier(.2, .8, .2, 1);
-  animation: candy 1s linear infinite;
-}
-@keyframes candy { to { background-position: 40px 0; } }
-.note { margin-top: 14px; font-size: .95rem; opacity: 0; transform: translateY(10px); transition: all .8s 3s; }
-.note.show { opacity: .9; transform: none; }
-
-.joke { font-size: 1.2rem; line-height: 1.5; min-height: 5.4em; margin: 8px 0 14px; animation: pop .5s cubic-bezier(.2, 1.6, .4, 1) both; }
-@keyframes pop { from { opacity: 0; transform: scale(.6) rotate(-4deg); } }
-
-.wishes { max-width: 1000px; margin: 0 auto; text-align: center; }
-.wishes ul { list-style: none; display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin: 14px 0 20px; }
-.wishes li {
-  padding: 10px 18px; border-radius: 999px;
-  background: rgba(255, 255, 255, .12); border: 1px solid rgba(255, 255, 255, .25);
-  animation: float 3s ease-in-out infinite;
-}
-.wishes li:hover { background: rgba(255, 215, 0, .25); }
-
-.letter-card {
-  max-width: 480px; margin: 18px auto 4px;
-  font-size: 1.15rem; line-height: 1.55;
-}
-.letter-card p + p { margin-top: 14px; }
-.letter-card .sign {
-  font-family: var(--font-xmas), cursive; font-size: 1.8rem; line-height: 1.3;
-  color: #fff; text-shadow: 0 0 16px rgba(255, 215, 0, .7);
-  animation: pulse 2s ease-in-out infinite;
-}
-.letter-card .sign u { text-decoration-color: var(--gold); text-underline-offset: 4px; }
-.letter-card .sign small { font-family: var(--font-body), sans-serif; font-size: .9rem; opacity: .8; }
-@keyframes pulse { 50% { transform: scale(1.05); text-shadow: 0 0 26px rgba(255, 215, 0, 1); } }
-
-footer { position: relative; z-index: 2; text-align: center; margin-top: 34px; font-size: .9rem; opacity: .7; }
 
 @media (max-width: 600px) {
   .garland { height: 70px; }
